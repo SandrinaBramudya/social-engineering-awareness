@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website edukasi tentang bahaya social engineering dan cara melindungi diri">
+    <meta name="keywords" content="social engineering, keamanan siber, phishing, awareness">
+    <title>Waspada Social Engineering - Lindungi Diri Anda dari Manipulasi Psikologis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #7b1fa2;
+            --primary-light: #ae52d4;
+            --primary-dark: #4a0072;
+            --secondary: #ffab00;
+            --dark: #333;
+            --light: #f5f5f5;
+            --gray: #777;
+            --danger: #e53935;
+            --success: #43a047;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(123, 31, 162, 0.8), rgba(74, 0, 114, 0.9)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background-color: #ffb300;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* What is Social Engineering */
+        .what-is {
+            background-color: white;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .content-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .content-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        .content-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .content-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Impact Section */
+        .impact {
+            background-color: #f5f5f5;
+        }
+
+        .impact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .impact-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .impact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .impact-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        /* Case Studies */
+        .case-studies {
+            background-color: white;
+        }
+
+        .case-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .case-tab {
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 30px;
+            margin: 0 10px 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .case-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .case-content {
+            display: none;
+        }
+
+        .case-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .case-study {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .case-study h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .case-study .meta {
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .case-study .meta i {
+            margin-right: 5px;
+        }
+
+        /* Protection Tips */
+        .protection {
+            background-color: #f5f5f5;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .tip-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .tip-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        /* Quiz Section */
+        .quiz {
+            background-color: white;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-progress {
+            height: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(123, 31, 162, 0.1);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .quiz-result h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .quiz-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1.5rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-dark);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                width: 100%;
+            }
+            
+            .nav-links a {
+                display: block;
+                padding: 15px;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CyberShield</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#what-is">Apa Itu Social Engineering</a></li>
+                    <li><a href="#impact">Dampak</a></li>
+                    <li><a href="#case-studies">Studi Kasus</a></li>
+                    <li><a href="#protection">Tips Perlindungan</a></li>
+                    <li><a href="#quiz">Kuis</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Waspada Social Engineering</h1>
+            <p>Pelajari bagaimana penyerang memanipulasi psikologis untuk mencuri informasi sensitif Anda dan cara melindungi diri dari ancaman ini.</p>
+            <a href="#what-is" class="btn">Pelajari Lebih Lanjut</a>
+        </div>
+    </section>
+
+    <!-- What is Social Engineering -->
+    <section class="what-is" id="what-is">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Itu Social Engineering?</h2>
+            </div>
+            <div class="content-grid">
+                <div class="content-text">
+                    <h3>Manipulasi Psikologis dalam Dunia Maya</h3>
+                    <p>Social engineering adalah teknik manipulasi psikologis yang memanfaatkan kelemahan manusia untuk mendapatkan informasi rahasia atau akses ke sistem. Berbeda dengan serangan siber teknis yang mengeksploitasi celah perangkat lunak, social engineering mengeksploitasi "cela manusia".</p>
+                    <p>Penyerang menggunakan berbagai taktik psikologis seperti membangun kepercayaan, menciptakan urgensi, atau memanfaatkan rasa takut untuk mempengaruhi korban melakukan tindakan yang merugikan diri sendiri atau organisasi.</p>
+                    <p>Serangan ini sangat efektif karena tidak bergantung pada kelemahan teknologi, melainkan pada sifat manusia yang mudah diperdaya ketika berada dalam situasi tertentu.</p>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1563013546-72f6d18278f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Social Engineering">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dampak Social Engineering</h2>
+            </div>
+            <div class="impact-cards">
+                <div class="impact-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Kerugian Finansial</h3>
+                    <p>Perusahaan dapat mengalami kerugian finansial signifikan akibat penipuan, transfer dana ilegal, atau biaya pemulihan setelah serangan.</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-user-secret"></i>
+                    <h3>Pencurian Identitas</h3>
+                    <p>Informasi pribadi dan sensitif dapat dicuri dan disalahgunakan untuk penipuan, pemalsuan identitas, atau akses ilegal ke akun.</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Kerusakan Reputasi</h3>
+                    <p>Organisasi dapat kehilangan kepercayaan dari pelanggan, mitra, dan pemangku kepentingan setelah terjadi pelanggaran data.</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Gangguan Operasional</h3>
+                    <p>Serangan dapat mengganggu operasional bisnis, menyebabkan downtime, dan membutuhkan sumber daya besar untuk pemulihan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="case-studies" id="case-studies">
+        <div class="container">
+            <div class="section-title">
+                <h2>Studi Kasus Social Engineering</h2>
+            </div>
+            <div class="case-tabs">
+                <button class="case-tab active" data-tab="case1">Twitter Bitcoin Scam 2020</button>
+                <button class="case-tab" data-tab="case2">Serangan CEO Fraud</button>
+                <button class="case-tab" data-tab="case3">Penipuan Help Desk</button>
+            </div>
+            
+            <div class="case-content active" id="case1">
+                <div class="case-study">
+                    <h3>Twitter Bitcoin Scam 2020</h3>
+                    <div class="meta">
+                        <i class="far fa-calendar"></i> Juli 2020 &nbsp; | &nbsp; 
+                        <i class="fas fa-globe"></i> Global
+                    </div>
+                    <p>Pada Juli 2020, akun Twitter terverifikasi milik tokoh terkenal seperti Barack Obama, Elon Musk, Bill Gates, dan Joe Biden dibajak secara massal. Penyerang menggunakan akses ini untuk memposting pesan scam Bitcoin yang menjanjikan pengembalian dua kali lipat dari jumlah yang dikirim.</p>
+                    <p>Serangan ini dilakukan oleh kelompok remaja yang menggunakan teknik social engineering terhadap karyawan Twitter. Mereka menelepon karyawan dan berpura-pura dari departemen IT, meyakinkan korban untuk memberikan kredensial akses ke sistem internal Twitter.</p>
+                    <p>Akibatnya, lebih dari $100,000 dalam Bitcoin berhasil dikumpulkan oleh penyerang dalam waktu singkat sebelum Twitter dapat menghentikan serangan tersebut.</p>
+                </div>
+            </div>
+            
+            <div class="case-content" id="case2">
+                <div class="case-study">
+                    <h3>Serangan CEO Fraud di Perusahaan Teknologi</h3>
+                    <div class="meta">
+                        <i class="far fa-calendar"></i> 2019 &nbsp; | &nbsp; 
+                        <i class="fas fa-globe"></i> Amerika Serikat
+                    </div>
+                    <p>Sebuah perusahaan teknologi di AS menjadi korban serangan CEO fraud yang menyebabkan kerugian lebih dari $100,000. Penyerang mengirim email yang tampak sah dari CEO perusahaan kepada staf keuangan, meminta transfer mendesak untuk "akuisisi rahasia".</p>
+                    <p>Email tersebut dikirim dari domain yang mirip dengan domain perusahaan asli, dengan perbedaan huruf yang hampir tidak terlihat. Penyerang melakukan penelitian mendalam tentang perusahaan, termasuk struktur organisasi dan proyek yang sedang berjalan, untuk membuat pesan yang meyakinkan.</p>
+                    <p>Staf keuangan yang menerima email tersebut melakukan transfer tanpa verifikasi tambahan karena pesan tersebut tampak sah dan mendesak.</p>
+                </div>
+            </div>
+            
+            <div class="case-content" id="case3">
+                <div class="case-study">
+                    <h3>Penipuan Help Desk terhadap Perusahaan Retail</h3>
+                    <div class="meta">
+                        <i class="far fa-calendar"></i> 2021 &nbsp; | &nbsp; 
+                        <i class="fas fa-globe"></i> Eropa
+                    </div>
+                    <p>Sebuah rantai retail besar di Eropa mengalami pelanggaran data setelah karyawan menjadi korban penipuan help desk. Penyerang menelepon karyawan dan berpura-pura dari departemen IT, mengklaim perlu menginstal pembaruan keamanan mendesak.</p>
+                    <p>Selama panggilan, penyerang meyakinkan karyawan untuk mengunduh dan menjalankan aplikasi remote access yang memungkinkan penyerang mengontrol komputer karyawan. Melalui akses ini, penyerang dapat masuk ke jaringan perusahaan dan mencuri data pelanggan.</p>
+                    <p>Serangan ini berhasil karena penyerang menggunakan informasi yang diperoleh dari media sosial tentang perusahaan dan karyawan untuk membuat panggilan terlihat sah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protection Tips -->
+    <section class="protection" id="protection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cara Melindungi Diri dari Social Engineering</h2>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Verifikasi Identitas</h3>
+                    <p>Selalu verifikasi identitas seseorang yang meminta informasi sensitif, terutama melalui telepon atau email. Gunakan saluran komunikasi alternatif untuk konfirmasi.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Jangan Bagikan Informasi Sensitif</h3>
+                    <p>Hindari membagikan informasi pribadi atau sensitif melalui telepon, email, atau media sosial tanpa konfirmasi yang memadai.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Pelatihan Kesadaran Keamanan</h3>
+                    <p>Ikuti pelatihan kesadaran keamanan secara berkala untuk mengenali taktik social engineering dan cara menghadapinya.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Gunakan Autentikasi Multi-Faktor</h3>
+                    <p>Terapkan autentikasi multi-factor (MFA) untuk semua akun penting, sehingga bahkan jika kredensial dicuri, penyerang tidak dapat mengakses akun.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Waspada terhadap Permintaan Mendesak</h3>
+                    <p>Hati-hati dengan permintaan yang menciptakan rasa urgensi atau takut, karena ini adalah taktik umum dalam social engineering.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Terapkan Kebijakan Keamanan yang Kuat</h3>
+                    <p>Pastikan organisasi Anda memiliki kebijakan keamanan yang jelas tentang berbagi informasi dan prosedur verifikasi untuk permintaan sensitif.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz" id="quiz">
+        <div class="container">
+            <div class="section-title">
+                <h2>Uji Pengetahuan Anda</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Kuis Kesadaran Social Engineering</h3>
+                    <p>Jawab 5 pertanyaan untuk menguji pemahaman Anda tentang social engineering</p>
+                </div>
+                
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quiz-progress"></div>
+                </div>
+                
+                <div class="quiz-content">
+                    <div class="quiz-question" id="quiz-question">
+                        Pertanyaan akan muncul di sini
+                    </div>
+                    
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Opsi jawaban akan diisi oleh JavaScript -->
+                    </div>
+                    
+                    <div class="quiz-actions">
+                        <button class="btn" id="prev-btn" disabled>Sebelumnya</button>
+                        <button class="btn" id="next-btn">Selanjutnya</button>
+                    </div>
+                </div>
+                
+                <div class="quiz-result" id="quiz-result">
+                    <h3>Hasil Kuis Anda</h3>
+                    <div class="quiz-score" id="quiz-score">0/5</div>
+                    <p id="quiz-message"></p>
+                    <button class="btn" id="restart-btn">Ulangi Kuis</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <p>CyberShield adalah platform edukasi yang bertujuan meningkatkan kesadaran masyarakat tentang keamanan siber dan ancaman social engineering.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Link Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#what-is">Apa Itu Social Engineering</a></li>
+                        <li><a href="#impact">Dampak</a></li>
+                        <li><a href="#case-studies">Studi Kasus</a></li>
+                        <li><a href="#protection">Tips Perlindungan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Serangan Siber Lainnya</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Phishing</a></li>
+                        <li><a href="#">Malware</a></li>
+                        <li><a href="#">Ransomware</a></li>
+                        <li><a href="#">DDOS</a></li>
+                        <li><a href="#">Hacking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@cybershield.id</li>
+                        <li><i class="fas fa-phone"></i> +62 21 1234 5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 CyberShield. All rights reserved. | Dibuat untuk meningkatkan kesadaran keamanan siber</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Case Studies Tabs
+        const caseTabs = document.querySelectorAll('.case-tab');
+        const caseContents = document.querySelectorAll('.case-content');
+        
+        caseTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                caseTabs.forEach(t => t.classList.remove('active'));
+                caseContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Quiz Functionality
+        const quizData = [
+            {
+                question: "Apa yang dimaksud dengan social engineering?",
+                options: [
+                    "Teknik memanipulasi perangkat lunak untuk mendapatkan akses sistem",
+                    "Teknik manipulasi psikologis untuk mempengaruhi orang memberikan informasi rahasia",
+                    "Metode enkripsi data untuk keamanan informasi",
+                    "Jenis malware yang menyerang media sosial"
+                ],
+                correct: 1
+            },
+            {
+                question: "Manakah dari berikut ini yang BUKAN contoh serangan social engineering?",
+                options: [
+                    "Email phishing yang meminta verifikasi akun",
+                    "Panggilan telepon dari seseorang yang mengaku dari IT support",
+                    "Serangan DDoS yang membanjiri server dengan traffic",
+                    "Orang tidak dikenal yang meminta akses ke gedung dengan berpura-pura sebagai teknisi"
+                ],
+                correct: 2
+            },
+            {
+                question: "Apa yang harus Anda lakukan jika menerima email mendesak dari 'CEO' yang meminta transfer dana segera?",
+                options: [
+                    "Segera lakukan transfer karena permintaan dari atasan",
+                    "Verifikasi melalui saluran komunikasi lain seperti telepon langsung",
+                    "Meneruskan email ke rekan kerja untuk memastikan",
+                    "Mengabaikan email tersebut karena mungkin spam"
+                ],
+                correct: 1
+            },
+            {
+                question: "Mengapa social engineering sering berhasil?",
+                options: [
+                    "Karena menggunakan teknologi canggih yang sulit dideteksi",
+                    "Karena mengeksploitasi kelemahan manusia bukan sistem",
+                    "Karena target biasanya tidak memiliki antivirus",
+                    "Karena penyerang selalu dari dalam organisasi"
+                ],
+                correct: 1
+            },
+            {
+                question: "Manakah dari berikut ini yang merupakan cara terbaik untuk melindungi diri dari social engineering?",
+                options: [
+                    "Menginstal antivirus terbaru",
+                    "Tidak pernah membagikan informasi apapun kepada siapapun",
+                    "Pelatihan kesadaran keamanan dan kebijakan verifikasi yang ketat",
+                    "Menggunakan password yang sama untuk semua akun"
+                ],
+                correct: 2
+            }
+        ];
+        
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(-1);
+        
+        const quizQuestion = document.getElementById('quiz-question');
+        const quizOptions = document.getElementById('quiz-options');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const quizProgress = document.getElementById('quiz-progress');
+        const quizContent = document.querySelector('.quiz-content');
+        const quizResult = document.getElementById('quiz-result');
+        const quizScore = document.getElementById('quiz-score');
+        const quizMessage = document.getElementById('quiz-message');
+        const restartBtn = document.getElementById('restart-btn');
+        
+        function loadQuestion() {
+            const currentQuiz = quizData[currentQuestion];
+            quizQuestion.textContent = `${currentQuestion + 1}. ${currentQuiz.question}`;
+            
+            quizOptions.innerHTML = '';
+            currentQuiz.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('quiz-option');
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectOption(index));
+                quizOptions.appendChild(optionElement);
+            });
+            
+            updateProgress();
+            updateButtons();
+        }
+        
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            loadQuestion();
+        }
+        
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            quizProgress.style.width = `${progress}%`;
+        }
+        
+        function updateButtons() {
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.textContent = 'Selesai';
+            } else {
+                nextBtn.textContent = 'Selanjutnya';
+            }
+        }
+        
+        function showResult() {
+            score = 0;
+            for (let i = 0; i < quizData.length; i++) {
+                if (userAnswers[i] === quizData[i].correct) {
+                    score++;
+                }
+            }
+            
+            quizScore.textContent = `${score}/${quizData.length}`;
+            
+            if (score === quizData.length) {
+                quizMessage.textContent = "Luar biasa! Anda sangat memahami social engineering dan cara melindungi diri darinya.";
+            } else if (score >= quizData.length * 0.7) {
+                quizMessage.textContent = "Bagus! Anda memiliki pemahaman yang baik tentang social engineering, tetapi masih ada ruang untuk meningkatkan kewaspadaan.";
+            } else {
+                quizMessage.textContent = "Anda perlu mempelajari lebih lanjut tentang social engineering. Tinjau kembali materi di atas untuk meningkatkan kesadaran keamanan Anda.";
+            }
+            
+            quizContent.style.display = 'none';
+            quizResult.style.display = 'block';
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        });
+        
+        restartBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers.fill(-1);
+            quizContent.style.display = 'block';
+            quizResult.style.display = 'none';
+            loadQuestion();
+        });
+        
+        // Initialize quiz
+        loadQuestion();
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
